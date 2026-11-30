@@ -260,6 +260,7 @@ table.sum td{border:1px solid var(--rule);padding:3px 7px;font-size:calc(11.3px 
 table.sum td.k{width:140px;background:#F7F8FA;font-weight:600;text-align:right;white-space:nowrap}
 table.sum td.v{width:110px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:0}
 table.sum tr.big td{font-size:calc(13px * var(--fs,1));font-weight:800;background:var(--hdr-fill);color:var(--brand)}
+table.sum tr.r-vat.zero{display:none}
 table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .warn{color:var(--alert);font-size:calc(10.6px * var(--fs,1));font-weight:600;margin-top:3px;display:none}
 .warn.on{display:block}
@@ -415,7 +416,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     </div>
     <div class="box">
       <div class="veh">
-        <b>Biển số:</b><input type="text"><b>Dung tích:</b><input type="text">
+        <b>Biển số:</b><input type="text"><b>Số VIN:</b><input type="text">
         <b>Loại xe:</b><input type="text"><b>Số km:</b><input type="text">
         <b>Kiểu xe:</b><input type="text"><b>Màu xe:</b><input type="text">
         <b>Năm SX:</b><input type="text"><b>Khác:</b><input type="text">
@@ -479,7 +480,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       <tr><td class="k">Tổng tiền hàng</td><td class="v js-gross">0</td></tr>
       <tr class="zr"><td class="k">Chiết khấu <span class="js-ckpc"></span></td><td class="v js-ck">0</td></tr>
       <tr><td class="k">Cộng tiền hàng</td><td class="v js-cong">0</td></tr>
-      <tr class="zr"><td class="k">Thuế VAT <span class="js-vatpc"></span></td><td class="v js-vat">0</td></tr>
+      <tr class="zr r-vat"><td class="k">Thuế VAT <span class="js-vatpc"></span></td><td class="v js-vat">0</td></tr>
       <tr class="zr"><td class="k">Dư nợ cũ</td><td class="v"><input type="text" class="i-nocu" value="0"></td></tr>
       <tr class="zr"><td class="k">Đã cọc</td><td class="v"><input type="text" class="i-coc" value="0"></td></tr>
       <tr class="big"><td class="k">TỔNG THANH TOÁN</td><td class="v js-tong">0</td></tr>
@@ -540,7 +541,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     </div>
     <div class="box">
       <div class="veh">
-        <b>Biển số:</b><input type="text"><b>Dung tích:</b><input type="text">
+        <b>Biển số:</b><input type="text"><b>Số VIN:</b><input type="text">
         <b>Loại xe:</b><input type="text"><b>Số km:</b><input type="text">
         <b>Kiểu xe:</b><input type="text"><b>Màu xe:</b><input type="text">
         <b>Năm SX:</b><input type="text"><b>Khác:</b><input type="text">
@@ -605,7 +606,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       <tr><td class="k">Tổng tiền hàng</td><td class="v js-gross">0</td></tr>
       <tr class="zr"><td class="k">Chiết khấu <span class="js-ckpc"></span></td><td class="v js-ck">0</td></tr>
       <tr><td class="k">Cộng tiền hàng</td><td class="v js-cong">0</td></tr>
-      <tr class="zr"><td class="k">Thuế VAT <span class="js-vatpc"></span></td><td class="v js-vat">0</td></tr>
+      <tr class="zr r-vat"><td class="k">Thuế VAT <span class="js-vatpc"></span></td><td class="v js-vat">0</td></tr>
       <tr class="zr"><td class="k">Dư nợ cũ</td><td class="v"><input type="text" class="i-nocu" value="0"></td></tr>
       <tr class="zr"><td class="k">Đã cọc</td><td class="v"><input type="text" class="i-coc" value="0"></td></tr>
       <tr class="big"><td class="k">TỔNG THANH TOÁN</td><td class="v js-tong">0</td></tr>
@@ -990,7 +991,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
         "Ngày báo giá":"ngay", "Cố vấn dịch vụ":"nvkd", "Điện thoại CVDV":"sdt",
         "Tên khách hàng":"kh", "Đơn vị":"cty", "Điện thoại":"dt", "Địa chỉ":"dc",
         "Biển số":"bs", "Loại xe":"loai", "Kiểu xe":"hx", "Năm SX":"namsx",
-        "Màu xe":"mau", "Số km":"km", "Khác":"vin"
+        "Màu xe":"mau", "Số km":"km", "Số VIN":"vin"
       };
       Array.prototype.forEach.call(pg.querySelectorAll("b"), function(b){
         var lab = (b.textContent || "").replace(/:\s*$/, "").trim();
@@ -1346,14 +1347,14 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     var cb = pg.querySelectorAll(".box:first-of-type .l");
     var v = pg.querySelector(".veh"), vv = [];
     if (v) Array.prototype.forEach.call(v.querySelectorAll("input"), function(x){ vv.push(x.value); });
-    var vb = ["Biển số", "Dung tích", "Loại xe", "Số km", "Kiểu xe", "Màu xe", "Năm SX", "Khác"];
+    var vb = ["Biển số", "Số VIN", "Loại xe", "Số km", "Kiểu xe", "Màu xe", "Năm SX", "Khác"];
     function cbl(n){ var e = cb[n]; return e ? e.querySelector("b").textContent : ""; }
     function cbv(n){ var e = cb[n]; return e ? e.querySelector("input").value : ""; }
     pair(cbl(0), cbv(0), vb[0] + ":", vv[0] || "");
     pair(cbl(1), cbv(1), vb[2] + ":", vv[2] || "");
     pair(cbl(2), cbv(2), vb[4] + ":", vv[4] || "");
     pair(cbl(3), cbv(3), vb[6] + ":", vv[6] || "");
-    pair("Dung tích:", vv[1] || "", "Số km:", vv[3] || "");
+    pair("Số VIN:", vv[1] || "", "Số km:", vv[3] || "");
     pair("Màu xe:", vv[5] || "", "Khác:", vv[7] || "");
     push([]);
 
