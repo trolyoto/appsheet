@@ -762,7 +762,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var p = den > 0 ? Math.round(val / den * 1000) / 10 : 0;
       e.textContent = p ? "(" + String(p).replace(".", ",") + "%)" : "";
     };
-    pc(".js-ckpc", ckt, gross);
+    var ckpcEl = pg.querySelector(".js-ckpc"); if (ckpcEl) ckpcEl.textContent = "";
     pc(".js-vatpc", tax, base);
 
     /* an dong = 0 khi in (tru 3 dong luon hien) */
