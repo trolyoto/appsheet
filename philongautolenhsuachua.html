@@ -325,6 +325,17 @@
     border-bottom: 1px solid var(--border);
     text-transform: uppercase;
   }
+  .ps-tools { display: inline-flex; gap: 5px; margin-left: 10px; vertical-align: middle; }
+  .btn-row {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    font-size: 9.5px; font-weight: 700; line-height: 1.6;
+    border: 1px solid var(--blue); background: #fff; color: var(--blue);
+    border-radius: 3px; padding: 0 7px; cursor: pointer;
+  }
+  .btn-row:hover { background: var(--blue); color: #fff; }
+  .ps-edit { cursor: text; }
+  .ps-edit:focus { outline: none; background: var(--yellow-light); box-shadow: inset 0 0 0 1px var(--blue); }
+
   .phatsinh-table {
     width: 100%;
     border-collapse: collapse;
@@ -407,6 +418,7 @@
     .page-wrapper { margin: 0 !important; padding: 4mm 6mm !important; box-shadow: none !important; max-width: 100% !important; min-height: auto !important; }
     .tbl th, .phatsinh-table th { background-color: #FCE500 !important; color: #111 !important; }
     .section-header, .phatsinh-header { background-color: #EAF1FB !important; color: #111 !important; }
+    .ps-tools { display: none !important; }
     .doc-title { background-color: #0A4DA2 !important; color: #fff !important; }
     .yeucau-input { border: none; background: transparent; resize: none; }
   }
@@ -533,7 +545,7 @@
   <!-- PHÁT SINH / TỔNG CHI PHÍ -->
   <div class="phatsinh-section">
     <div class="phatsinh-header">
-      <span>CÔNG VIỆC PHÁT SINH / CẦN LÀM SỚM</span>
+      <span>CÔNG VIỆC PHÁT SINH / CẦN LÀM SỚM<span class="ps-tools"><button type="button" class="btn-row" id="btn-ps-add">+ Thêm ô</button><button type="button" class="btn-row" id="btn-ps-del">− Xoá ô</button></span></span>
       <span>TỔNG CHI PHÍ &nbsp;&nbsp;&nbsp; <span id="el-tongchiphi" style="font-weight:700;"></span></span>
     </div>
     <table class="phatsinh-table">
@@ -667,21 +679,37 @@
   // ── PHÁT SINH TABLE ──
   var rawPs = get('data_ps'), tbodyPs = document.getElementById('tbody-phatsinh');
   var psRows = rawPs ? rawPs.split('|') : [];
-  psRows.forEach(function(row, i) {
-    if (!row.trim()) return;
-    var cols = row.split('__'), tr = document.createElement('tr');
-    tr.innerHTML='<td style="text-align:center;">'+(i+1)+'</td>'
-      +'<td>'+esc(cols[0]||'')+'</td><td>'+esc(cols[1]||'')+'</td>'
-      +'<td>'+esc(cols[2]||'')+'</td><td>'+esc(cols[3]||'')+'</td>';
+  function psRenumber() {
+    for (var r = 0; r < tbodyPs.rows.length; r++) tbodyPs.rows[r].cells[0].textContent = r + 1;
+  }
+  function psAddRow(cols) {
+    cols = cols || [];
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td style="text-align:center;height:20px;"></td>'
+      + '<td class="ps-edit" contenteditable="true">'+esc(cols[0]||'')+'</td>'
+      + '<td class="ps-edit" contenteditable="true">'+esc(cols[1]||'')+'</td>'
+      + '<td class="ps-edit" contenteditable="true">'+esc(cols[2]||'')+'</td>'
+      + '<td class="ps-edit" contenteditable="true">'+esc(cols[3]||'')+'</td>';
     tbodyPs.appendChild(tr);
+    psRenumber();
+    return tr;
+  }
+  psRows.forEach(function(row) {
+    if (!row.trim()) return;
+    psAddRow(row.split('__'));
   });
   var psCount = psRows.filter(function(r){return r.trim();}).length;
-  for (var k = 0; k < Math.max(2 - psCount, 0); k++) {
-    var tr = document.createElement('tr');
-    tr.innerHTML='<td style="text-align:center;height:20px;">'+(psCount+k+1)+'</td>'
-      +'<td>&nbsp;</td><td></td><td></td><td></td>';
-    tbodyPs.appendChild(tr);
-  }
+  for (var k = 0; k < Math.max(2 - psCount, 0); k++) psAddRow();
+
+  var btnPsAdd = document.getElementById('btn-ps-add');
+  var btnPsDel = document.getElementById('btn-ps-del');
+  if (btnPsAdd) btnPsAdd.addEventListener('click', function () {
+    var tr = psAddRow();
+    tr.cells[1].focus();
+  });
+  if (btnPsDel) btnPsDel.addEventListener('click', function () {
+    if (tbodyPs.rows.length > 1) { tbodyPs.deleteRow(tbodyPs.rows.length - 1); psRenumber(); }
+  });
 
 })();
 </script>
