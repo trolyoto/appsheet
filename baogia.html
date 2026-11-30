@@ -15,6 +15,8 @@
   --chrome-mute:#9fb0c8;
   --brand:#0A4DA2;
   --yellow:#FCE500;
+  --hdr-fill:#FFF6C9;
+  --sec-fill:#DCE8F8;
   --yellow-soft:#FFFBE6;
   --brand-soft:#e6eefb;
   --amber:#F0A31C;
@@ -177,7 +179,7 @@ input::placeholder{color:#a9b1bb}
 table.it{width:100%;border-collapse:collapse;table-layout:fixed}
 table.it th,table.it td{border:1px solid var(--rule);padding:3px 4px;vertical-align:middle}
 table.it th{
-  background:var(--yellow);color:var(--brand);font-size:calc(10.4px * var(--fs,1));font-weight:700;text-align:center;
+  background:var(--hdr-fill);color:var(--brand);font-size:calc(10.4px * var(--fs,1));font-weight:700;text-align:center;
   letter-spacing:.03em;text-transform:uppercase;
 }
 col.c-stt{width:28px}col.c-dvt{width:42px}col.c-qty{width:36px}
@@ -188,13 +190,13 @@ td.amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;paddin
 td.qty input,td.price input,td.vat input,td.ck input{text-align:right}
 td.dvt input{text-align:center}
 tr.sec td{
-  background:var(--brand);color:#fff;font-weight:700;font-size:calc(11.4px * var(--fs,1));
+  background:var(--sec-fill);color:var(--brand);font-weight:700;font-size:calc(11.4px * var(--fs,1));
   letter-spacing:.02em;padding:4px 6px;
 }
-tr.sec input{border-bottom-color:#7ea0cc}
+tr.sec input{border-bottom-color:#8fa9cf;color:var(--brand)}
 tr.sub td{font-weight:700;background:#f2f6fc}
 tr.sub .lb{text-align:right;letter-spacing:.02em}
-tr.grand td{font-weight:800;background:var(--amber-soft)}
+tr.grand td{font-weight:800;background:var(--yellow-soft)}
 tr.grand .lb{text-align:right}
 td.act{border:none;text-align:center;background:transparent}
 .x{
@@ -250,14 +252,14 @@ tr.sec .sbtn.del:hover{background:#fdf1f0}
 .bhin ul{list-style:none;margin:2px 0 0 13px}
 .bhin li{position:relative;color:var(--ink);margin-top:2.5px}
 .bhin li::before{content:"–";position:absolute;left:-10px;color:var(--ink-3)}
-.bhin .fx{font-style:italic;background:var(--brand-soft);border-left:2px solid var(--amber);padding:2px 5px;margin-top:2px}
+.bhin .fx{font-style:italic;background:#F7F8FA;border-left:2px solid #c9ced6;padding:2px 5px;margin-top:2px}
 .bhin .note{text-transform:none;letter-spacing:0;margin-top:4px;font-size:calc(9px * var(--fs,1));font-style:italic;color:var(--ink-3);
   border-top:1px dotted var(--hair);padding-top:3px}
 table.sum{border-collapse:collapse;width:250px;min-width:0;max-width:250px;table-layout:fixed;align-self:stretch;margin:0}
 table.sum td{border:1px solid var(--rule);padding:3px 7px;font-size:calc(11.3px * var(--fs,1));vertical-align:middle}
-table.sum td.k{width:140px;background:#f2f6fc;font-weight:600;text-align:right;white-space:nowrap}
+table.sum td.k{width:140px;background:#F7F8FA;font-weight:600;text-align:right;white-space:nowrap}
 table.sum td.v{width:110px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:0}
-table.sum tr.big td{font-size:calc(13px * var(--fs,1));font-weight:800;background:var(--yellow);color:var(--brand)}
+table.sum tr.big td{font-size:calc(13px * var(--fs,1));font-weight:800;background:var(--hdr-fill);color:var(--brand)}
 table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .warn{color:var(--alert);font-size:calc(10.6px * var(--fs,1));font-weight:600;margin-top:3px;display:none}
 .warn.on{display:block}
@@ -276,14 +278,14 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .bh ul{list-style:none;margin:1px 0 0 15px}
 .bh li{position:relative;color:var(--ink-2)}
 .bh li::before{content:"–";position:absolute;left:-11px;color:var(--ink-3)}
-.bh .fx{font-style:italic;color:var(--ink);background:var(--brand-soft);border-left:2px solid var(--amber);padding:2px 6px;margin-top:2px}
+.bh .fx{font-style:italic;color:var(--ink);background:#F7F8FA;border-left:2px solid #c9ced6;padding:2px 6px;margin-top:2px}
 .bh{font-size:calc(9.4px * var(--fs,1));line-height:1.36;padding:5px 8px}
 .bh .cols{grid-template-columns:1fr 1fr;gap:2px 14px}
 .bh .k{margin-top:3px}
 .bh li{margin-top:.5px}
 .bh .note{margin-top:4px;font-size:calc(9.4px * var(--fs,1));font-style:italic;color:var(--ink-3);border-top:1px dotted var(--hair);padding-top:3px}
 .slogan{
-  margin-top:auto;background:var(--brand);color:#fff;border-top:2px solid var(--amber);text-align:center;font-weight:700;
+  margin-top:auto;background:var(--sec-fill);color:var(--brand);border-top:1.2px solid #b7cdee;border-bottom:1.2px solid #b7cdee;text-align:center;font-weight:700;
   font-size:calc(10.4px * var(--fs,1));letter-spacing:.03em;padding:5px 8px;margin:8px 0;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
@@ -340,7 +342,9 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   .bhin,.lastnote{outline:none !important;background:transparent !important}
   tr.sec .secbtns{display:none !important}
   tr.row.blank .i-dvt,tr.row.blank .i-vat,tr.row.blank .i-ck{visibility:hidden}
-  table.it th{background:var(--yellow) !important;color:var(--brand) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.it th{background:var(--hdr-fill) !important;color:var(--brand) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr.sec td{background:var(--sec-fill) !important;color:var(--brand) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slogan{background:var(--sec-fill) !important;color:var(--brand) !important}
   tr.sec td,tr.sub td,tr.grand td,table.sum td.k,table.sum tr.big td,.slogan,.hrule{
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
