@@ -873,7 +873,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var raw = q.get("data") || "";
       /* KHONG return som khi thieu &data=: di tiep de doNhom() xoa sach cac dong
          HANG MAU co san trong template, roi bao do cho nguoi dung. */
-      var DV = /^(dv|dịch vụ|dich vu|công|cong tho|công thợ|nhân công|nhan cong|dvnl|ptsc)/i;
+      var DV = /^(dv|dịch vụ|dich vu|công|cong tho|công thợ|nhân công|nhan cong|dvnl)/i;
       var hh = [], dv = [], nhan = "";
       raw.split("_b_").forEach(function(dong){
         dong = (dong || "").trim(); if (!dong) return;
@@ -900,7 +900,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
            roi moi do du lieu, neu khong se cong don vao so cua app. */
         mau = mau.cloneNode(true);
         Array.prototype.forEach.call(mau.querySelectorAll("input"), function(i){
-          if (i.classList.contains("i-vat")) i.value = "8";
+          if (i.classList.contains("i-vat")) i.value = "0";
           else if (i.classList.contains("i-ck")) i.value = "0";
           else if (i.classList.contains("i-dvt")) i.value = "Cái";
           else i.value = "";
