@@ -13,7 +13,9 @@
   --chrome:#12253f;
   --chrome-ink:#f2f5fa;
   --chrome-mute:#9fb0c8;
-  --brand:#124A95;
+  --brand:#0A4DA2;
+  --yellow:#FCE500;
+  --yellow-soft:#FFFBE6;
   --brand-soft:#e6eefb;
   --amber:#F0A31C;
   --amber-soft:#FEF3D6;
@@ -175,7 +177,7 @@ input::placeholder{color:#a9b1bb}
 table.it{width:100%;border-collapse:collapse;table-layout:fixed}
 table.it th,table.it td{border:1px solid var(--rule);padding:3px 4px;vertical-align:middle}
 table.it th{
-  background:var(--brand-soft);font-size:calc(10.4px * var(--fs,1));font-weight:700;text-align:center;
+  background:var(--yellow);color:var(--brand);font-size:calc(10.4px * var(--fs,1));font-weight:700;text-align:center;
   letter-spacing:.03em;text-transform:uppercase;
 }
 col.c-stt{width:28px}col.c-dvt{width:42px}col.c-qty{width:36px}
@@ -186,7 +188,7 @@ td.amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;paddin
 td.qty input,td.price input,td.vat input,td.ck input{text-align:right}
 td.dvt input{text-align:center}
 tr.sec td{
-  background:var(--band);font-weight:700;font-size:calc(11.4px * var(--fs,1));
+  background:var(--brand);color:#fff;font-weight:700;font-size:calc(11.4px * var(--fs,1));
   letter-spacing:.02em;padding:4px 6px;
 }
 tr.sec input{border-bottom-color:#7ea0cc}
@@ -229,22 +231,24 @@ tr.sec .sbtn.del:hover{background:#fdf1f0}
 .foot > *{align-self:stretch;min-width:0}
 .foot .words + table.sum{border-left:none}
 .words{
-  flex:1;min-width:0;border:1.5px solid var(--rule);padding:5px 8px;font-size:calc(11.2px * var(--fs,1));
+  flex:1;min-width:0;border:1.5px solid var(--rule);padding:6px 9px;font-size:calc(11.2px * var(--fs,1));
+  display:flex;flex-direction:column;justify-content:flex-start;
 }
 .words .k{font-weight:600;font-size:calc(10.2px * var(--fs,1));letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .words .v{font-style:italic;font-weight:600;margin-top:2px}
-.bhin{margin-top:0;padding-top:0;border-radius:3px;font-size:calc(9.4px * var(--fs,1));line-height:1.4}
+.bhin{margin-top:0;padding-top:0;border-radius:3px;font-size:calc(10.6px * var(--fs,1));line-height:1.55;flex:1;display:flex;flex-direction:column}
 .bhin:hover{outline:1px dashed var(--hair);outline-offset:2px}
 .bhin:focus{outline:1.5px solid var(--focus);outline-offset:2px;background:#fbfdff}
 .lastnote:hover{outline:1px dashed var(--hair);outline-offset:2px}
 .lastnote:focus{outline:1.5px solid var(--focus);outline-offset:2px}
 [contenteditable]:focus{border-radius:3px}
-.bhin .bt{text-transform:none;letter-spacing:.02em;font-weight:800;font-size:calc(10.2px * var(--fs,1));letter-spacing:.03em;color:var(--brand);margin-bottom:2px}
-.bhin .k{font-weight:700;margin-top:3px;display:block;text-transform:none;letter-spacing:0;color:var(--ink);font-size:calc(9.6px * var(--fs,1))}
+.bhin .bt{text-transform:none;font-weight:800;font-size:calc(11.6px * var(--fs,1));letter-spacing:.03em;color:var(--brand);
+  margin:0 0 4px;padding-bottom:3px;border-bottom:1.5px solid var(--brand)}
+.bhin .k{font-weight:700;margin-top:5px;display:block;text-transform:none;letter-spacing:0;color:var(--ink);font-size:calc(10.6px * var(--fs,1))}
 .bhin .yes{color:#0e6b3a}
 .bhin .mk{font-weight:900}
-.bhin ul{list-style:none;margin:1px 0 0 12px}
-.bhin li{position:relative;color:var(--ink-2);margin-top:.5px}
+.bhin ul{list-style:none;margin:2px 0 0 13px}
+.bhin li{position:relative;color:var(--ink);margin-top:2.5px}
 .bhin li::before{content:"–";position:absolute;left:-10px;color:var(--ink-3)}
 .bhin .fx{font-style:italic;background:var(--brand-soft);border-left:2px solid var(--amber);padding:2px 5px;margin-top:2px}
 .bhin .note{text-transform:none;letter-spacing:0;margin-top:4px;font-size:calc(9px * var(--fs,1));font-style:italic;color:var(--ink-3);
@@ -253,7 +257,7 @@ table.sum{border-collapse:collapse;width:250px;min-width:0;max-width:250px;table
 table.sum td{border:1px solid var(--rule);padding:3px 7px;font-size:calc(11.3px * var(--fs,1));vertical-align:middle}
 table.sum td.k{width:140px;background:#f2f6fc;font-weight:600;text-align:right;white-space:nowrap}
 table.sum td.v{width:110px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:0}
-table.sum tr.big td{font-size:calc(13px * var(--fs,1));font-weight:800;background:#fff8e3}
+table.sum tr.big td{font-size:calc(13px * var(--fs,1));font-weight:800;background:var(--yellow);color:var(--brand)}
 table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .warn{color:var(--alert);font-size:calc(10.6px * var(--fs,1));font-weight:600;margin-top:3px;display:none}
 .warn.on{display:block}
@@ -328,6 +332,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   }
   .pg.on{display:block}
   table.it col.c-act{display:none !important}
+  table.sum tr.zero{display:none !important}
   body.print-all .pg{display:block;page-break-after:always;break-after:page}
   body.print-all .pg:last-of-type{page-break-after:auto;break-after:auto}
   input[type=text]{border-bottom:1px solid #cfd4da;background:transparent !important;color:#000}
@@ -335,7 +340,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   .bhin,.lastnote{outline:none !important;background:transparent !important}
   tr.sec .secbtns{display:none !important}
   tr.row.blank .i-dvt,tr.row.blank .i-vat,tr.row.blank .i-ck{visibility:hidden}
-  table.it th{background:var(--brand-soft) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.it th{background:var(--yellow) !important;color:var(--brand) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tr.sec td,tr.sub td,tr.grand td,table.sum td.k,table.sum tr.big td,.slogan,.hrule{
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
@@ -384,7 +389,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   </div>
   <div class="hrule"></div>
 
-  <div class="title"><input type="text" class="i-title" value="PHIẾU DỊCH VỤ VÀ BẢO HÀNH">
+  <div class="title"><input type="text" class="i-title" value="PHIẾU DỊCH VỤ KIÊM BẢO HÀNH">
     <span class="no">No. <input type="text" class="soph"></span>
   </div>
 
@@ -426,15 +431,21 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
           <th>Đơn giá</th><th>CK %</th><th>Thành tiền</th><th>% Thuế</th><th class="nop"></th>
         </tr>
       </thead>
-      <tbody data-group="g0">
+      <tbody data-group="g0" data-label="A" data-name="PHỤ TÙNG - VẬT TƯ">
+        <tr class="sec"><td colspan="8"><span class="rom">A</span> &nbsp; PHỤ TÙNG - VẬT TƯ<span class="secbtns nop"><button type="button" class="sbtn addr">+ dòng</button></span></td><td class="act nop"></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="sub"><td class="lb" colspan="6">Cộng nhóm <span class="rom">A</span></td><td class="amt js-sub">0</td><td></td><td class="act nop"></td></tr>
+      </tbody>
+      <tbody data-group="g0b" data-label="B" data-name="CÔNG - DỊCH VỤ">
+        <tr class="sec"><td colspan="8"><span class="rom">B</span> &nbsp; CÔNG - DỊCH VỤ<span class="secbtns nop"><button type="button" class="sbtn addr">+ dòng</button></span></td><td class="act nop"></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" placeholder="Tên hàng hoá / dịch vụ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty"></td><td class="price"><input type="text" class="i-price"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
+        <tr class="sub"><td class="lb" colspan="6">Cộng nhóm <span class="rom">B</span></td><td class="amt js-sub">0</td><td></td><td class="act nop"></td></tr>
       </tbody>
       <tfoot>
         <tr class="grand"><td class="lb" colspan="6">TỔNG CỘNG TIỀN HÀNG (chưa thuế)</td><td class="amt js-base">0</td><td></td><td class="act nop"></td></tr>
@@ -443,7 +454,6 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   </div>
   <div class="nop" style="display:flex;gap:8px">
     <button type="button" class="addrow" data-add="g0">+ Thêm dòng</button>
-    <button type="button" class="addrow sec2 addsec">+ Thêm phần (hạng mục mới)</button>
   </div>
 
   <div class="foot">
@@ -463,16 +473,18 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     </div>
     <table class="sum">
       <tr><td class="k">Tổng tiền hàng</td><td class="v js-gross">0</td></tr>
-      <tr><td class="k">Tổng chiết khấu</td><td class="v js-ck">0</td></tr>
-      <tr><td class="k">Cộng (chưa thuế)</td><td class="v js-cong">0</td></tr>
-      <tr><td class="k">Thuế VAT</td><td class="v js-vat">0</td></tr>
-      <tr class="big"><td class="k">TỔNG CỘNG</td><td class="v js-tong">0</td></tr>
-      <tr><td class="k">Trong đó – Bảo hiểm TT</td><td class="v"><input type="text" class="i-bh" value="0"></td></tr>
-      <tr><td class="k">Khách hàng thanh toán</td><td class="v js-kh">0</td></tr>
+      <tr class="zr"><td class="k">Chiết khấu <span class="js-ckpc"></span></td><td class="v js-ck">0</td></tr>
+      <tr><td class="k">Cộng tiền hàng</td><td class="v js-cong">0</td></tr>
+      <tr class="zr"><td class="k">Thuế VAT <span class="js-vatpc"></span></td><td class="v js-vat">0</td></tr>
+      <tr class="zr"><td class="k">Dư nợ cũ</td><td class="v"><input type="text" class="i-nocu" value="0"></td></tr>
+      <tr class="zr"><td class="k">Đã cọc</td><td class="v"><input type="text" class="i-coc" value="0"></td></tr>
+      <tr class="big"><td class="k">TỔNG THANH TOÁN</td><td class="v js-tong">0</td></tr>
+      <tr class="zr"><td class="k">Đã thanh toán</td><td class="v"><input type="text" class="i-dtt" value="0"></td></tr>
+      <tr class="zr"><td class="k">Còn lại</td><td class="v js-conlai">0</td></tr>
     </table>
   </div>
   <div class="wline"><b>Số tiền bằng chữ:</b> <i class="js-words">Không đồng</i></div>
-  <div class="warn js-warn">⚠ Phần bảo hiểm thanh toán đang lớn hơn tổng cộng — kiểm tra lại.</div>
+  <div class="warn js-warn">⚠ Đã thanh toán đang lớn hơn Tổng thanh toán — kiểm tra lại.</div>
 
   <div class="slogan">PHI LONG: GIẢI PHÁP TOÀN DIỆN VỀ Ô TÔ — NÂNG TẦM TRẢI NGHIỆM LÁI · AN TOÀN TRỌN HÀNH TRÌNH</div>
 
@@ -502,7 +514,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   </div>
   <div class="hrule"></div>
 
-  <div class="title"><input type="text" class="i-title" value="PHIẾU DỊCH VỤ VÀ BẢO HÀNH">
+  <div class="title"><input type="text" class="i-title" value="PHIẾU DỊCH VỤ KIÊM BẢO HÀNH">
     <span class="no">No. <input type="text" class="soph"></span>
   </div>
 
@@ -544,23 +556,23 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
           <th>Đơn giá</th><th>CK %</th><th>Thành tiền</th><th>% Thuế</th><th class="nop"></th>
         </tr>
       </thead>
-      <tbody data-group="g1">
-        <tr class="sec"><td colspan="8"><span class="rom"></span> / <input type="text" class="i-sec" value="PHẦN GẦM TRƯỚC"> — <input type="text" class="i-secnote" value="xe chạy bồng bềnh"><span class="secbtns nop"><button type="button" class="sbtn addr">+ dòng</button><button type="button" class="sbtn del delsec">✕ xoá phần</button></span></td><td class="act nop"></td></tr>
+      <tbody data-group="g1" data-label="A" data-name="PHỤ TÙNG - VẬT TƯ">
+        <tr class="sec"><td colspan="8"><span class="rom">A</span> &nbsp; PHỤ TÙNG - VẬT TƯ<span class="secbtns nop"><button type="button" class="sbtn addr">+ dòng</button></span></td><td class="act nop"></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cao su chữ A lớn"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty" value="2"></td><td class="price"><input type="text" class="i-price" value="280.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cao su chữ A nhỏ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty" value="2"></td><td class="price"><input type="text" class="i-price" value="240.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cao su càng"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty" value="2"></td><td class="price"><input type="text" class="i-price" value="220.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Ép cao su"></td><td class="dvt"><input type="text" class="i-dvt" value="Lần"></td><td class="qty"><input type="text" class="i-qty" value="1"></td><td class="price"><input type="text" class="i-price" value="400.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Công thợ làm gầm"></td><td class="dvt"><input type="text" class="i-dvt" value="Lần"></td><td class="qty"><input type="text" class="i-qty" value="1"></td><td class="price"><input type="text" class="i-price" value="600.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cân chỉnh lái"></td><td class="dvt"><input type="text" class="i-dvt" value="Lần"></td><td class="qty"><input type="text" class="i-qty" value="1"></td><td class="price"><input type="text" class="i-price" value="500.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="sub"><td class="lb" colspan="6">Cộng phần <span class="rom"></span></td><td class="amt js-sub">0</td><td></td><td class="act nop"></td></tr>
+        <tr class="sub"><td class="lb" colspan="6">Cộng nhóm <span class="rom"></span></td><td class="amt js-sub">0</td><td></td><td class="act nop"></td></tr>
       </tbody>
-      <tbody data-group="g2">
-        <tr class="sec"><td colspan="8"><span class="rom"></span> / <input type="text" class="i-sec" value="PHẦN GẦM SAU"> — <input type="text" class="i-secnote" value="kiểm tra"><span class="secbtns nop"><button type="button" class="sbtn addr">+ dòng</button><button type="button" class="sbtn del delsec">✕ xoá phần</button></span></td><td class="act nop"></td></tr>
+      <tbody data-group="g2" data-label="B" data-name="CÔNG - DỊCH VỤ">
+        <tr class="sec"><td colspan="8"><span class="rom">B</span> &nbsp; CÔNG - DỊCH VỤ<span class="secbtns nop"><button type="button" class="sbtn addr">+ dòng</button></span></td><td class="act nop"></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cao su thanh giằng dọc lớn"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty" value="2"></td><td class="price"><input type="text" class="i-price" value="450.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cao su may ơ"></td><td class="dvt"><input type="text" class="i-dvt" value="Cái"></td><td class="qty"><input type="text" class="i-qty" value="4"></td><td class="price"><input type="text" class="i-price" value="280.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Cây rô-tuyn ngang"></td><td class="dvt"><input type="text" class="i-dvt" value="Cây"></td><td class="qty"><input type="text" class="i-qty" value="2"></td><td class="price"><input type="text" class="i-price" value="650.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
         <tr class="row"><td class="stt"></td><td><input type="text" class="i-name" value="Công thợ"></td><td class="dvt"><input type="text" class="i-dvt" value="Lần"></td><td class="qty"><input type="text" class="i-qty" value="1"></td><td class="price"><input type="text" class="i-price" value="400.000"></td><td class="ck"><input type="text" class="i-ck" value="0"></td><td class="amt">0</td><td class="vat"><input type="text" class="i-vat" value="8"></td><td class="act nop"><button class="x" title="Xoá dòng">×</button></td></tr>
-        <tr class="sub"><td class="lb" colspan="6">Cộng phần <span class="rom"></span></td><td class="amt js-sub">0</td><td></td><td class="act nop"></td></tr>
+        <tr class="sub"><td class="lb" colspan="6">Cộng nhóm <span class="rom"></span></td><td class="amt js-sub">0</td><td></td><td class="act nop"></td></tr>
       </tbody>
       <tfoot>
         <tr class="grand"><td class="lb" colspan="6">TỔNG CỘNG TIỀN HÀNG (chưa thuế)</td><td class="amt js-base">0</td><td></td><td class="act nop"></td></tr>
@@ -568,7 +580,6 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     </table>
   </div>
   <div class="nop" style="display:flex;gap:8px">
-    <button type="button" class="addrow sec2 addsec">+ Thêm phần (hạng mục mới)</button>
   </div>
 
   <div class="foot">
@@ -588,16 +599,18 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     </div>
     <table class="sum">
       <tr><td class="k">Tổng tiền hàng</td><td class="v js-gross">0</td></tr>
-      <tr><td class="k">Tổng chiết khấu</td><td class="v js-ck">0</td></tr>
-      <tr><td class="k">Cộng (chưa thuế)</td><td class="v js-cong">0</td></tr>
-      <tr><td class="k">Thuế VAT</td><td class="v js-vat">0</td></tr>
-      <tr class="big"><td class="k">TỔNG CỘNG</td><td class="v js-tong">0</td></tr>
-      <tr><td class="k">Trong đó – Bảo hiểm TT</td><td class="v"><input type="text" class="i-bh" value="0"></td></tr>
-      <tr><td class="k">Khách hàng thanh toán</td><td class="v js-kh">0</td></tr>
+      <tr class="zr"><td class="k">Chiết khấu <span class="js-ckpc"></span></td><td class="v js-ck">0</td></tr>
+      <tr><td class="k">Cộng tiền hàng</td><td class="v js-cong">0</td></tr>
+      <tr class="zr"><td class="k">Thuế VAT <span class="js-vatpc"></span></td><td class="v js-vat">0</td></tr>
+      <tr class="zr"><td class="k">Dư nợ cũ</td><td class="v"><input type="text" class="i-nocu" value="0"></td></tr>
+      <tr class="zr"><td class="k">Đã cọc</td><td class="v"><input type="text" class="i-coc" value="0"></td></tr>
+      <tr class="big"><td class="k">TỔNG THANH TOÁN</td><td class="v js-tong">0</td></tr>
+      <tr class="zr"><td class="k">Đã thanh toán</td><td class="v"><input type="text" class="i-dtt" value="0"></td></tr>
+      <tr class="zr"><td class="k">Còn lại</td><td class="v js-conlai">0</td></tr>
     </table>
   </div>
   <div class="wline"><b>Số tiền bằng chữ:</b> <i class="js-words">Không đồng</i></div>
-  <div class="warn js-warn">⚠ Phần bảo hiểm thanh toán đang lớn hơn tổng cộng — kiểm tra lại.</div>
+  <div class="warn js-warn">⚠ Đã thanh toán đang lớn hơn Tổng thanh toán — kiểm tra lại.</div>
 
   <div class="slogan">PHI LONG: GIẢI PHÁP TOÀN DIỆN VỀ Ô TÔ — NÂNG TẦM TRẢI NGHIỆM LÁI · AN TOÀN TRỌN HÀNH TRÌNH</div>
 
@@ -694,7 +707,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var gsum = 0;
       if (tb.querySelector("tr.sec")){
         romi += 1;
-        var rm = roman(romi);
+        var rm = tb.getAttribute("data-label") || roman(romi);
         Array.prototype.forEach.call(tb.querySelectorAll(".rom"), function(s){ s.textContent = rm; });
       }
       Array.prototype.forEach.call(tb.querySelectorAll("tr.row"), function(tr){
@@ -721,10 +734,10 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     });
 
     tax = Math.round(tax);
-    var tong = base + tax;
-    var bhIn = pg.querySelector(".i-bh");
-    var bh = toInt(bhIn ? bhIn.value : 0);
-    var kh = tong - bh;
+    var gv = function(sel){ var e = pg.querySelector(sel); return e ? toInt(e.value) : 0; };
+    var nocu = gv(".i-nocu"), coc = gv(".i-coc"), dtt = gv(".i-dtt");
+    var tong = base + tax + nocu - coc;
+    var conlai = tong - dtt;
 
     var set = function(sel, val){
       var el = pg.querySelector(sel);
@@ -736,12 +749,35 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     set(".js-cong", base);
     set(".js-vat", tax);
     set(".js-tong", tong);
-    set(".js-kh", kh < 0 ? 0 : kh);
+    set(".js-conlai", conlai);
+
+    /* % chiet khau va % VAT hien ben nhan, theo mau moi */
+    var pc = function(sel, val, den){
+      var e = pg.querySelector(sel);
+      if (!e) return;
+      var p = den > 0 ? Math.round(val / den * 1000) / 10 : 0;
+      e.textContent = p ? "(" + String(p).replace(".", ",") + "%)" : "";
+    };
+    pc(".js-ckpc", ckt, gross);
+    pc(".js-vatpc", tax, base);
+
+    /* an dong = 0 khi in (tru 3 dong luon hien) */
+    var zero = function(sel, val){
+      var e = pg.querySelector(sel);
+      var tr = e ? e.closest("tr") : null;
+      if (tr) tr.classList.toggle("zero", !val);
+    };
+    zero(".js-ck", ckt);
+    zero(".js-vat", tax);
+    zero(".i-nocu", nocu);
+    zero(".i-coc", coc);
+    zero(".i-dtt", dtt);
+    zero(".js-conlai", dtt ? conlai : 0);
 
     var w = pg.querySelector(".js-words");
-    if (w) w.textContent = docTien(tong);
+    if (w) w.textContent = docTien(dtt ? (conlai < 0 ? 0 : conlai) : tong);
     var warn = pg.querySelector(".js-warn");
-    if (warn) warn.classList.toggle("on", bh > tong);
+    if (warn) warn.classList.toggle("on", dtt > tong);
   }
 
   function recalcAll(){
@@ -753,7 +789,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     var t = e.target;
     if (!t.classList) return;
     if (t.classList.contains("i-qty") || t.classList.contains("i-price") ||
-        t.classList.contains("i-vat") || t.classList.contains("i-bh") ||
+        t.classList.contains("i-vat") || t.classList.contains("i-nocu") ||
+        t.classList.contains("i-coc") || t.classList.contains("i-dtt") ||
         t.classList.contains("i-ck") || t.classList.contains("i-name")){
       var pg = t.closest(".pg");
       if (pg) recalc(pg);
@@ -763,9 +800,10 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   document.addEventListener("blur", function(e){
     var t = e.target;
     if (!t.classList) return;
-    if (t.classList.contains("i-price") || t.classList.contains("i-bh")){
+    if (t.classList.contains("i-price") || t.classList.contains("i-nocu") ||
+        t.classList.contains("i-coc") || t.classList.contains("i-dtt")){
       var n = toInt(t.value);
-      t.value = n ? fmt(n) : (t.classList.contains("i-bh") ? "0" : "");
+      t.value = n ? fmt(n) : (t.classList.contains("i-price") ? "" : "0");
     } else if (t.classList.contains("i-qty")){
       t.value = qtyOut(toQty(t.value));
     } else if (t.classList.contains("i-vat")){
@@ -823,7 +861,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     tb.appendChild(nr);
     var sub = document.createElement("tr");
     sub.className = "sub";
-    sub.innerHTML = '<td class="lb" colspan="6">Cộng phần <span class="rom"></span></td>' +
+    sub.innerHTML = '<td class="lb" colspan="6">Cộng nhóm <span class="rom"></span></td>' +
                     '<td class="amt js-sub">0</td><td></td><td class="act nop"></td>';
     tb.appendChild(sub);
     table.appendChild(tb);
@@ -920,6 +958,113 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     });
   };
 
+  /* ===== NHAN DU LIEU TU APPSHEET =====
+     Chon mau:  ?bg=lop -> Dich vu & bao hanh (lop)  |  ?bg=gam (hoac ?bg=chung) -> (gam)
+     KHONG dung ten "mau" cho viec nay vi app da dung &mau= cho MAU XE.
+     O khac app gui: ngay, nvkd, sdt, kh, cty, dt, dc, bs, loai, hx, namsx, mau, km, vin
+     Bang hang: &data= (dong noi bang _b_, cot noi bang _a_, dong bat dau "|" la nhan nhom)
+                cot: 0 ten, 1 DVT, 2 SL, 3 don gia, 4 thanh tien, 5 CK% */
+  window.BG_chonMau = function(v){
+    v = (v || "").toString().trim().toLowerCase();
+    var idx = null;
+    if (v === "lop" || v === "lốp" || v === "0") idx = 0;
+    else if (v === "gam" || v === "gầm" || v === "chung" || v === "1") idx = 1;
+    if (idx !== null && typeof window.show === "function") window.show(idx);
+    return idx;
+  };
+  (function(){
+    try{
+      var q = new URL(location.href).searchParams;
+      var idx = window.BG_chonMau(q.get("bg") || q.get("phieu") || q.get("form") || "");
+      if (idx === null) idx = 0;
+      var pg = document.getElementById(idx ? "p1" : "p0");
+      if (!pg) return;
+      var coDuLieu = ["data","kh","bs","dt","cty","loai","hx"].some(function(k){ return (q.get(k)||"").trim() !== ""; });
+      if (!coDuLieu) return;
+
+      var MAP = {
+        "Ngày báo giá":"ngay", "Cố vấn dịch vụ":"nvkd", "Điện thoại CVDV":"sdt",
+        "Tên khách hàng":"kh", "Đơn vị":"cty", "Điện thoại":"dt", "Địa chỉ":"dc",
+        "Biển số":"bs", "Loại xe":"loai", "Kiểu xe":"hx", "Năm SX":"namsx",
+        "Màu xe":"mau", "Số km":"km", "Khác":"vin"
+      };
+      Array.prototype.forEach.call(pg.querySelectorAll("b"), function(b){
+        var lab = (b.textContent || "").replace(/:\s*$/, "").trim();
+        var key = MAP[lab];
+        if (!key) return;
+        var inp = b.nextElementSibling;
+        if (!inp || inp.tagName !== "INPUT") {
+          var l = b.closest(".l"); inp = l ? l.querySelector("input") : null;
+        }
+        var val = q.get(key);
+        if (inp && val !== null && val.trim() !== "") inp.value = val.trim();
+      });
+
+      var raw = q.get("data") || "";
+      if (!raw.trim()) return;
+      var DV = /^(dv|dịch vụ|dich vu|công|cong tho|công thợ|nhân công|nhan cong|dvnl|ptsc)/i;
+      var hh = [], dv = [], nhan = "";
+      raw.split("_b_").forEach(function(dong){
+        dong = (dong || "").trim(); if (!dong) return;
+        var cot, lb;
+        if (dong.charAt(0) === "|"){
+          cot = dong.slice(1).split("_a_");
+          lb = (cot[0] || "").trim();
+          if (cot.length === 1){ if (lb) nhan = lb; return; }
+          cot = cot.slice(1);
+          if (lb) nhan = lb;
+        } else { cot = dong.split("_a_"); }
+        (DV.test((nhan||"").trim()) ? dv : hh).push(cot);
+      });
+
+      var tbs = pg.querySelectorAll("table.it tbody");
+      var tbA = tbs[0], tbB = tbs[1] || tbs[0];
+      function soTu(x){ var n = parseFloat(String(x||"").replace(/[^0-9.,-]/g,"").replace(/\./g,"").replace(",",".")); return isNaN(n) ? "" : n; }
+      function doNhom(tb, ds){
+        if (!tb) return;
+        var mau = tb.querySelector("tr.row");
+        if (!mau) return;
+        var sub = tb.querySelector("tr.sub");
+        /* Link tu app la phieu moi: xoa sach dong co san (ke ca dong mau cua phieu gam)
+           roi moi do du lieu, neu khong se cong don vao so cua app. */
+        mau = mau.cloneNode(true);
+        Array.prototype.forEach.call(mau.querySelectorAll("input"), function(i){
+          if (i.classList.contains("i-vat")) i.value = "8";
+          else if (i.classList.contains("i-ck")) i.value = "0";
+          else if (i.classList.contains("i-dvt")) i.value = "Cái";
+          else i.value = "";
+        });
+        Array.prototype.forEach.call(tb.querySelectorAll("tr.row"), function(tr){ tr.remove(); });
+        ds.forEach(function(c){
+          var tr = mau.cloneNode(true);
+          var g = function(s){ return tr.querySelector(s); };
+          g(".i-name").value  = (c[0]||"").replace(/^[|#]+/,"").trim();
+          g(".i-dvt").value   = (c[1]||"").trim() || "Cái";
+          g(".i-qty").value   = (c[2]||"").trim();
+          g(".i-price").value = soTu(c[3]) === "" ? "" : soTu(c[3]);
+          g(".i-ck").value    = (c[5]||"").trim() || "0";
+          tr.classList.remove("blank");
+          if (sub) tb.insertBefore(tr, sub); else tb.appendChild(tr);
+        });
+        Array.prototype.forEach.call(tb.querySelectorAll("tr.row"), function(tr){
+          var nm = (tr.querySelector(".i-name")||{}).value || "";
+          var qy = (tr.querySelector(".i-qty")||{}).value || "";
+          var pr = (tr.querySelector(".i-price")||{}).value || "";
+          if (!nm.trim() && !qy.trim() && !pr.trim()) tr.remove();
+        });
+        if (!tb.querySelector("tr.row") && mau) {
+          var tr0 = mau.cloneNode(true);
+          if (sub) tb.insertBefore(tr0, sub); else tb.appendChild(tr0);
+        }
+      }
+      doNhom(tbA, hh);
+      doNhom(tbB, dv);
+
+      var ai = pg.querySelector(".i-qty");
+      if (ai) ai.dispatchEvent(new Event("input", { bubbles: true }));
+    }catch(e){}
+  })();
+
   var pall = document.getElementById("pall");
   if (pall){
     pall.addEventListener("change", function(){
@@ -946,7 +1091,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       if (i.classList.contains("i-vat")) i.value = "8";
       else if (i.classList.contains("i-ck")) i.value = "0";
       else if (i.classList.contains("i-dvt")) i.value = "Cái";
-      else if (i.classList.contains("i-bh")) i.value = "0";
+      else if (i.classList.contains("i-nocu") || i.classList.contains("i-coc") || i.classList.contains("i-dtt")) i.value = "0";
       else if (i.classList.contains("soph") || i.classList.contains("ngay") ||
                i.classList.contains("d-d") || i.classList.contains("d-m") || i.classList.contains("d-y")) { /* giữ */ }
       else if (i.value === "3702997768" || i.value.indexOf("ACB") === 0 ||
@@ -1218,7 +1363,9 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var sec = tb.querySelector("tr.sec");
       if (sec){
         var rm = sec.querySelector(".rom"), s1 = sec.querySelector(".i-sec"), s2 = sec.querySelector(".i-secnote");
-        var label = (rm ? rm.textContent + " / " : "") + (s1 ? s1.value : "") + (s2 && s2.value ? " — " + s2.value : "");
+        var lbF = tb.getAttribute("data-label"), nmF = tb.getAttribute("data-name");
+        var label = lbF ? (lbF + "   " + (nmF || ""))
+                        : ((rm ? rm.textContent + " / " : "") + (s1 ? s1.value : "") + (s2 && s2.value ? " — " + s2.value : ""));
         var si = push([{v: label, s: 17}, {v: "", s: 17}, {v: "", s: 17}, {v: "", s: 17},
                        {v: "", s: 17}, {v: "", s: 17}, {v: "", s: 17}, {v: "", s: 17}]);
         mergeRow(si, 0, W - 1);
@@ -1242,7 +1389,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var sub = tb.querySelector(".js-sub");
       if (sub){
         var rm2 = sec && sec.querySelector(".rom") ? sec.querySelector(".rom").textContent : "";
-        var qi = push([{v: "", s: 14}, {v: "Cộng phần " + rm2, s: 14}, {v: "", s: 14}, {v: "", s: 14},
+        var qi = push([{v: "", s: 14}, {v: "Cộng nhóm " + rm2, s: 14}, {v: "", s: 14}, {v: "", s: 14},
                        {v: "", s: 14}, {v: "", s: 14}, {v: num(sub.textContent), s: 14}, {v: "", s: 14}]);
         mergeRow(qi, 1, 5);
       }
@@ -1254,12 +1401,14 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       merges.push(cn(1) + (i + 1) + ":" + cn(5) + (i + 1));
     }
     tot("Tổng tiền hàng", num(txt(pg, ".js-gross")), 14);
-    tot("Tổng chiết khấu", num(txt(pg, ".js-ck")), 14);
-    tot("Cộng (chưa thuế)", num(txt(pg, ".js-cong")), 14);
+    tot("Chiết khấu", num(txt(pg, ".js-ck")), 14);
+    tot("Cộng tiền hàng", num(txt(pg, ".js-cong")), 14);
     tot("Thuế VAT", num(txt(pg, ".js-vat")), 14);
-    tot("TỔNG CỘNG", num(txt(pg, ".js-tong")), 15);
-    tot("Bảo hiểm thanh toán", num(val(pg, ".i-bh")), 14);
-    tot("Khách hàng thanh toán", num(txt(pg, ".js-kh")), 14);
+    tot("Dư nợ cũ", num(val(pg, ".i-nocu")), 14);
+    tot("Đã cọc", -num(val(pg, ".i-coc")), 14);
+    tot("TỔNG THANH TOÁN", num(txt(pg, ".js-tong")), 15);
+    tot("Đã thanh toán", num(val(pg, ".i-dtt")), 14);
+    tot("Còn lại", num(txt(pg, ".js-conlai")), 14);
 
     var wi = push([{v: "Bằng chữ: " + txt(pg, ".js-words"), s: 9}]);
     mergeRow(wi, 0, W - 1);
@@ -1392,7 +1541,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
                         td.classList.contains("vat") || td.classList.contains("ck") ||
                         td.classList.contains("dvt"));
       var oShort = oNum || i.classList.contains("d-m") || i.classList.contains("d-y") ||
-                   i.classList.contains("i-bh") || !!i.closest(".dt") || !!i.closest(".dtrow");
+                   i.classList.contains("i-nocu") || i.classList.contains("i-coc") ||
+                   i.classList.contains("i-dtt") || !!i.closest(".dt") || !!i.closest(".dtrow");
       var flowCss = oShort
         ? "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"
         : "white-space:normal;word-break:break-word;overflow-wrap:anywhere;overflow:visible;";
@@ -1406,7 +1556,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
                  td.classList.contains("vat") || td.classList.contains("ck")))
         s.style.textAlign = "right";
       if (td && td.classList.contains("dvt")) s.style.textAlign = "center";
-      if (i.classList.contains("i-bh")) s.style.textAlign = "right";
+      if (i.classList.contains("i-nocu") || i.classList.contains("i-coc") || i.classList.contains("i-dtt")) s.style.textAlign = "right";
       if (i.classList.contains("soph")){ s.style.color = "#B02020"; s.style.fontWeight = "700"; s.style.textAlign = "center"; }
       if (i.classList.contains("nm-cv") || i.classList.contains("nm-kt") || i.classList.contains("nm-kh")){
         s.style.textAlign = "center"; s.style.fontWeight = "600";
@@ -2421,7 +2571,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   var restoring = true, timer = 0, version = 0;
   var pages = function(){ return Array.prototype.slice.call(document.querySelectorAll(".pg")); };
   var fields = Object.create(null), edits = Object.create(null), rows = Object.create(null), groups = Object.create(null);
-  var nextField = 1, nextEdit = 1, nextRow = 1, nextGroup = 1;
+  var nextField = 65, nextEdit = 1, nextRow = 1, nextGroup = 1;
 
   function textValue(el){
     if (!el) return "";
@@ -2474,7 +2624,26 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     var tb = row && row.closest("tbody");
     return tb ? tb.dataset.urlGroup || "" : "";
   }
+  /* Giu nguyen so o nhap nhu ban cu, de cac link bao gia da gui truoc day van nap dung.
+     f21 (Bao hiem TT) va f48-f52 (ten phan tu do) khong con dung; 3 o tien moi lay f59-f64. */
+  var SEED_FIELDS = {
+    p0: ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "f13", "f14", "f15", "f16", "f17", "f18", "f19", "f20", "f59", "f60", "f61", "f22", "f23", "f24", "f25", "f26", "f27"],
+    p1: ["f28", "f29", "f30", "f31", "f32", "f33", "f34", "f35", "f36", "f37", "f38", "f39", "f40", "f41", "f42", "f43", "f44", "f45", "f46", "f47", "f62", "f63", "f64", "f53", "f54", "f55", "f56", "f57", "f58"]
+  };
+  function seedFieldIds(){
+    Object.keys(SEED_FIELDS).forEach(function(pid){
+      var pg = document.getElementById(pid);
+      if (!pg) return;
+      var els = Array.prototype.filter.call(pg.querySelectorAll("input, textarea, select"), function(el){
+        return !el.closest("tr.row");
+      });
+      SEED_FIELDS[pid].forEach(function(fid, i){
+        if (els[i] && !els[i].dataset.urlField) els[i].dataset.urlField = fid;
+      });
+    });
+  }
   function ensureIds(){
+    seedFieldIds();
     var seen;
     seen = Object.create(null);
     document.querySelectorAll(".pg input, .pg textarea, .pg select").forEach(function(el){
