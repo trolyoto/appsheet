@@ -181,6 +181,7 @@
   .info-cell .lbl { color: var(--gray); white-space: nowrap; font-size: 10.5px; }
   .info-cell .val { font-weight: 600; }
 
+  .blank-line { display: inline-block; min-width: 110px; border-bottom: 1px dotted #999; }
   .bien-so-large {
     font-size: 20px;
     font-weight: 900;
@@ -448,46 +449,15 @@
   <div class="meta-top">
     <div class="item"><span class="lbl">Số phiếu:</span><span class="val" id="el-sophieu"></span></div>
     <div class="item"><span class="lbl">Ngày:</span><span class="val" id="el-ngay"></span></div>
-    <div class="item"><span class="lbl">Bản:</span><span class="val" id="el-ban"></span></div>
   </div>
 
   <!-- INFO SECTION -->
   <div class="info-section">
 
-    <div class="info-row cols-2">
-      <div class="info-cell"><span class="lbl">Tên KH:</span><span class="val" id="el-kh"></span></div>
-      <div class="info-cell"><span class="lbl">Biển số:</span><span class="val bien-so-large" id="el-bs"></span></div>
-    </div>
-
-    <div class="info-row cols-2">
-      <div class="info-cell"><span class="lbl">Công ty:</span><span class="val" id="el-cty"></span></div>
-      <div class="info-cell"><span class="lbl">Loại xe:</span><span class="val" id="el-loai"></span></div>
-    </div>
-
-    <div class="info-row cols-2">
-      <div class="info-cell"><span class="lbl">Địa chỉ:</span><span class="val" id="el-dc"></span></div>
-      <div class="info-cell"><span class="lbl">Số vin/khung:</span><span class="val" id="el-vin"></span></div>
-    </div>
-
     <div class="info-row cols-3">
-      <div class="info-cell"><span class="lbl">Điện thoại:</span><span class="val" id="el-dt"></span></div>
-      <div class="info-cell"><span class="lbl">Fax:</span><span class="val" id="el-fax"></span></div>
-      <div class="info-cell"><span class="lbl">Mã màu:</span><span class="val" id="el-mau"></span></div>
-    </div>
-
-    <div class="info-row cols-2">
-      <div class="info-cell"><span class="lbl">Người mang xe:</span><span class="val" id="el-nguoimx"></span></div>
-      <div class="info-cell"><span class="lbl">Điện thoại:</span><span class="val" id="el-dientho"></span></div>
-    </div>
-
-    <div class="info-row cols-2">
-      <div class="info-cell"><span class="lbl">TG KH tới:</span><span class="val" id="el-tgkh"></span></div>
-      <div class="info-cell"><span class="lbl">Dự kiến giao xe:</span><span class="val" id="el-giao"></span></div>
-    </div>
-
-    <div class="info-row cols-2">
-      <div class="info-cell"><span class="lbl">Dự kiến BĐ:</span><span class="val" id="el-batdau"></span></div>
-      <div class="info-cell"><span class="lbl">Dự kiến KT:</span><span class="val" id="el-ketthuc"></span></div>
+      <div class="info-cell"><span class="lbl">Biển số:</span><span class="val bien-so-large" id="el-bs"></span></div>
+      <div class="info-cell"><span class="lbl">Nhận xe:</span><span class="val" id="el-tgkh"></span></div>
+      <div class="info-cell"><span class="lbl">Giao xe:</span><span class="val" id="el-giao"></span></div>
     </div>
 
   </div>
@@ -641,12 +611,12 @@
   function set(id, key) { var el = document.getElementById(id); if (el) el.textContent = get(key); }
   function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  set('el-sophieu','sophieu'); set('el-ngay','ngay'); set('el-ban','ban');
-  set('el-kh','kh'); set('el-cty','cty'); set('el-dc','dc'); set('el-dt','dt');
-  set('el-fax','fax'); set('el-nguoimx','nguoimx'); set('el-dientho','dientho');
-  set('el-bs','bs'); set('el-loai','loai'); set('el-vin','vin'); set('el-mau','mau');
-  set('el-ngaygx','ngaygx'); set('el-tgkh','tgkh'); set('el-giao','giao');
-  set('el-batdau','batdau'); set('el-ketthuc','ketthuc');
+  set('el-sophieu','sophieu'); set('el-ngay','ngay');
+  set('el-bs','bs'); set('el-tgkh','tgkh'); set('el-giao','giao');
+  ['el-tgkh','el-giao'].forEach(function(id){
+    var e = document.getElementById(id);
+    if (e && !e.textContent.trim()) e.classList.add('blank-line');
+  });
   set('el-tongchiphi','tongchiphi'); set('el-cvdv','cvdv');
 
   var yeucauEl = document.getElementById('el-yeucau');
