@@ -1008,7 +1008,32 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var raw = q.get("data") || "";
       /* KHONG return som khi thieu &data=: di tiep de doNhom() xoa sach cac dong
          HANG MAU co san trong template, roi bao do cho nguoi dung. */
-      var DV = /^(dv|dịch vụ|dich vu|công|cong tho|công thợ|nhân công|nhan cong|dvnl|ptsc)/i;
+      /* ===== GOM NHOM + THU TU IN (chot 30/11/2026) =====
+         Phieu KHONG in ten nhom nho (LX / BD / SC), nhung thu tu dong luon:
+         LX (lop) -> BD (bao duong) -> SC (sua chua) -> hang khac,
+         roi TOAN BO dich vu gom chung MOT nhom (phan B).
+         Nhan app gui co the la nhom_hang (LX, PTBD, PTSC, DV, DVNL, MAM...)
+         hoac loai_hang (Hang hoa / Dich vu); nhan khong ro nhom thi giu
+         nguyen thu tu app gui (uu tien 4). */
+      function boDau(v){
+        return String(v||"").toLowerCase().normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "").replace(/\u0111/g, "d")
+          .replace(/[^a-z0-9]+/g, " ").trim();
+      }
+      var DV_KEYS = ["dv","dich vu","dvnl","dvl","dvds","ld","cong","nhan cong",
+                     "cong tho","cong dich vu"];
+      function laDichVu(nh){
+        var k = boDau(nh); if (!k) return false;
+        if (DV_KEYS.indexOf(k) >= 0) return true;
+        return /^(dv|dich vu|cong tho|nhan cong|cong dich vu)\b/.test(k);
+      }
+      function uuTien(nh){
+        var k = boDau(nh); if (!k) return 4;
+        if (/^(lx|lop)\b/.test(k)) return 1;
+        if (/^(bd|ptbd|bao duong)\b/.test(k)) return 2;
+        if (/^(sc|ptsc|sua chua)\b/.test(k)) return 3;
+        return 4;
+      }
       var hh = [], dv = [], nhan = "";
       raw.split("_b_").forEach(function(dong){
         dong = (dong || "").trim(); if (!dong) return;
@@ -1020,8 +1045,11 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
           cot = cot.slice(1);
           if (lb) nhan = lb;
         } else { cot = dong.split("_a_"); }
-        (DV.test((nhan||"").trim()) ? dv : hh).push(cot);
+        if (laDichVu(nhan)) dv.push(cot);
+        else hh.push({ c: cot, p: uuTien(nhan), i: hh.length });
       });
+      hh.sort(function(a, b){ return (a.p - b.p) || (a.i - b.i); });
+      hh = hh.map(function(x){ return x.c; });
 
       var tbs = pg.querySelectorAll("table.it tbody");
       var tbA = tbs[0], tbB = tbs[1] || tbs[0];
