@@ -1006,7 +1006,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       });
 
       var raw = q.get("data") || "";
-      if (!raw.trim()) return;
+      /* KHONG return som khi thieu &data=: di tiep de doNhom() xoa sach cac dong
+         HANG MAU co san trong template, roi bao do cho nguoi dung. */
       var DV = /^(dv|dịch vụ|dich vu|công|cong tho|công thợ|nhân công|nhan cong|dvnl|ptsc)/i;
       var hh = [], dv = [], nhan = "";
       raw.split("_b_").forEach(function(dong){
@@ -1067,6 +1068,28 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 
       var ai = pg.querySelector(".i-qty");
       if (ai) ai.dispatchEvent(new Event("input", { bubbles: true }));
+
+      /* ===== CHAN IN NHAM HANG MAU + DOI CHIEU TONG VOI APP (30/11/2026) ===== */
+      function bang(mauNen, chu, inRa){
+        var d = document.createElement("div");
+        if (!inRa) d.className = "nop";
+        d.textContent = chu;
+        d.style.cssText = "margin:3px 0 5px;padding:6px 10px;border-radius:6px;font-weight:700;" +
+          "font-size:12.5px;line-height:1.35;color:#fff;background:" + mauNen + ";" +
+          "-webkit-print-color-adjust:exact;print-color-adjust:exact";
+        pg.insertBefore(d, pg.firstChild);
+      }
+      if (!raw.trim()){
+        bang("#a4231c", "\u26A0 THIEU DU LIEU HANG HOA \u2014 link khong co &data=. Da xoa het dong hang mau de khong in nham. Bam lai nut bao gia trong app.", true);
+      } else {
+        var sApp = soTu(q.get("tongcong"));
+        var elG = pg.querySelector(".sum .js-gross");
+        var sWeb = elG ? soTu(elG.textContent) : "";
+        if (sApp !== "" && sWeb !== "" && Math.abs(sApp - sWeb) > 1000){
+          bang("#b35c00", "\u26A0 DOI CHIEU: tong tien hang tren phieu " + sWeb.toLocaleString("vi-VN") +
+               "d khac so app gui " + sApp.toLocaleString("vi-VN") + "d \u2014 kiem tra lai truoc khi in.", false);
+        }
+      }
     }catch(e){}
   })();
 
@@ -2775,7 +2798,11 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   }
   function setUrl(token){
     var u = new URL(location.href);
-    u.searchParams.delete(LEGACY_KEY);
+    var legacy = u.searchParams.get(LEGACY_KEY);
+    /* GIU &data= cua AppSheet (bang hang hoa). Truoc day xoa vo dieu kien nen link
+       sau khi go 1 chu la mat bang hang -> mo lai / in lai ra HANG MAU cua template.
+       Chi xoa khi do la ban luu JSON kieu cu. */
+    if (legacy !== null && /^\s*\{/.test(legacy)) u.searchParams.delete(LEGACY_KEY);
     if (token) u.searchParams.set(URL_KEY, token); else u.searchParams.delete(URL_KEY);
     history.replaceState(null, "", u.toString());
   }
