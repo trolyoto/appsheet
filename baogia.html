@@ -196,6 +196,16 @@ tr.sec td{
 tr.sec input{border-bottom-color:#8fa9cf;color:var(--brand)}
 tr.sub td{font-weight:700;background:#f2f6fc}
 tr.sub .lb{text-align:right;letter-spacing:.02em}
+/* ===== AN NHOM KHONG CO HANG (chot 30/11/2026) =====
+   Muc nao khong co du lieu thi an han: tieu de nhom + dong mau + dong Cong nhom.
+   Chi an khi phieu da co it nhat 1 nhom co hang; phieu trang de nhap tay thi giu du 3 nhom. */
+table.it tbody[data-group].anmuc{display:none !important}
+table.it.motnhom tr.sub{display:none}
+.grpbtns{display:inline-flex;gap:6px;flex-wrap:wrap}
+.grpbtns .gbtn{
+  font:600 12px/1 system-ui,"Segoe UI",Arial;color:var(--brand);background:#fff;
+  border:1px dashed #8fa9cf;border-radius:6px;padding:6px 9px;cursor:pointer}
+.grpbtns .gbtn:hover{background:#f2f6fc}
 tr.grand td{font-weight:800;background:var(--yellow-soft)}
 tr.grand .lb{text-align:right}
 td.act{border:none;text-align:center;background:transparent}
@@ -342,6 +352,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   input::placeholder{color:transparent !important}
   .bhin,.lastnote{outline:none !important;background:transparent !important}
   tr.sec .secbtns{display:none !important}
+  .grpbtns{display:none !important}
+  table.it tbody[data-group].anmuc{display:none !important}
   tr.row.blank .i-dvt,tr.row.blank .i-vat,tr.row.blank .i-ck{visibility:hidden}
   table.it th{background:var(--hdr-fill) !important;color:var(--brand) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   tr.sec td{background:var(--sec-fill) !important;color:var(--brand) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -710,6 +722,13 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
+  /* Nhan nhom in ra phieu: A, B, C... danh lai lien tuc theo cac nhom CON HIEN,
+     de phieu khong bao gio in ra lo cho (vd an nhom B thi nhom con lai thanh B). */
+  function chuNhom(n){
+    var m = ["","A","B","C","D","E","F","G","H"];
+    return m[n] || String(n);
+  }
+
   function roman(n){
     var m = ["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
     return m[n] || String(n);
@@ -721,12 +740,16 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
     if (!table) return;
     var base = 0, tax = 0, stt = 0, gross = 0, ckt = 0;
 
-    var romi = 0;
+    var romi = 0, nhanHien = [];
     Array.prototype.forEach.call(table.querySelectorAll("tbody"), function(tb){
       var gsum = 0;
+      /* nhom da an (khong co hang): bo qua han - khong danh so, khong cong tien */
+      if (tb.classList.contains("anmuc")) return;
       if (tb.querySelector("tr.sec")){
         romi += 1;
-        var rm = tb.getAttribute("data-label") || roman(romi);
+        var rm = chuNhom(romi);
+        nhanHien.push(rm);
+        tb.setAttribute("data-rom", rm);
         Array.prototype.forEach.call(tb.querySelectorAll(".rom"), function(s){ s.textContent = rm; });
       }
       Array.prototype.forEach.call(tb.querySelectorAll("tr.row"), function(tr){
@@ -751,6 +774,11 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       var sub = tb.querySelector(".js-sub");
       if (sub) sub.textContent = fmt(gsum);
     });
+
+    /* dong TONG CONG chi liet ke cac nhom con hien; con 1 nhom thi khong liet ke */
+    var gl = table.querySelector("tfoot tr.grand .lb");
+    if (gl) gl.textContent = "TỔNG CỘNG TIỀN HÀNG" + (nhanHien.length > 1 ? " " + nhanHien.join("+") : "");
+    table.classList.toggle("motnhom", nhanHien.length <= 1);
 
     tax = Math.round(tax);
     var gv = function(sel){ var e = pg.querySelector(sel); return e ? toInt(e.value) : 0; };
@@ -983,6 +1011,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
      O khac app gui: ngay, nvkd, sdt, kh, cty, dt, dc, bs, loai, hx, namsx, mau, km, vin
      Bang hang: &data= (dong noi bang _b_, cot noi bang _a_, dong bat dau "|" la nhan nhom)
                 cot: 0 ten, 1 DVT, 2 SL, 3 don gia, 4 thanh tien, 5 CK% */
+  window.BG_recalc = function(pg){ if (pg) recalc(pg); else recalcAll(); };
+
   window.BG_chonMau = function(v){
     v = (v || "").toString().trim().toLowerCase();
     var idx = null;
@@ -1432,10 +1462,11 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 
     var stt = 0;
     Array.prototype.forEach.call(pg.querySelectorAll("table.it tbody"), function(tb){
+      if (tb.classList.contains("anmuc")) return;   /* nhom khong co hang: khong xuat Excel */
       var sec = tb.querySelector("tr.sec");
       if (sec){
         var rm = sec.querySelector(".rom"), s1 = sec.querySelector(".i-sec"), s2 = sec.querySelector(".i-secnote");
-        var lbF = tb.getAttribute("data-label"), nmF = tb.getAttribute("data-name");
+        var lbF = tb.getAttribute("data-rom") || tb.getAttribute("data-label"), nmF = tb.getAttribute("data-name");
         var label = lbF ? (lbF + "   " + (nmF || ""))
                         : ((rm ? rm.textContent + " / " : "") + (s1 ? s1.value : "") + (s2 && s2.value ? " — " + s2.value : ""));
         var si = push([{v: label, s: 17}, {v: "", s: 17}, {v: "", s: 17}, {v: "", s: 17},
@@ -3021,6 +3052,137 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 })();
 </script>
 
+
+<script>
+/* ============ AN MUC KHONG CO HANG (chot 30/11/2026) ============
+   Quy tac Tracy chot: muc nao khong co hang thi AN HAN khoi phieu - ca tieu de nhom,
+   dong hang mau va dong "Cong nhom"; nhan nhom con lai duoc danh lai lien tuc (A, B...)
+   va dong TONG CONG chi liet ke nhung nhom con hien.
+   Phieu trang de nhap tay van giu du 3 nhom (chi an khi da co it nhat 1 nhom co hang).
+   CVDV muon mo lai mot nhom de ghi tay: bam nut "+ Them muc ..." duoi bang (nut khong in ra). */
+(function(){
+  "use strict";
+
+  function nhomCua(pg){
+    return Array.prototype.filter.call(pg.querySelectorAll("table.it tbody[data-group]"), function(tb){
+      return !!tb.querySelector("tr.sec");
+    });
+  }
+  function coHang(tb){
+    return Array.prototype.some.call(tb.querySelectorAll("tr.row"), function(tr){
+      var g = function(s){ var e = tr.querySelector(s); return e ? String(e.value || "").trim() : ""; };
+      return !!(g(".i-name") || g(".i-qty") || g(".i-price"));
+    });
+  }
+  function themDongTrong(tb){
+    if (tb.querySelector("tr.row")) return;
+    var mau = document.querySelector("table.it tr.row");
+    if (!mau) return;
+    var tr = mau.cloneNode(true);
+    Array.prototype.forEach.call(tr.querySelectorAll("input"), function(i){
+      if (i.classList.contains("i-vat") || i.classList.contains("i-ck")) i.value = "0";
+      else if (i.classList.contains("i-dvt")) i.value = "Cái";
+      else i.value = "";
+    });
+    tr.removeAttribute("data-url-row");
+    var sub = tb.querySelector("tr.sub");
+    if (sub) tb.insertBefore(tr, sub); else tb.appendChild(tr);
+  }
+  function dangGo(tb){
+    var a = document.activeElement;
+    return !!(a && a !== document.body && tb.contains(a));
+  }
+  function khungNut(pg){
+    var hop = pg.querySelector(".grpbtns");
+    if (!hop){
+      var neo = pg.querySelector(".wrap");
+      if (!neo) return null;
+      var dong = neo.nextElementSibling;
+      hop = document.createElement("span");
+      hop.className = "grpbtns nop";
+      if (dong && dong.classList.contains("nop")) dong.appendChild(hop);
+      else neo.parentNode.insertBefore(hop, neo.nextSibling);
+    }
+    return hop;
+  }
+  function veNut(pg, an){
+    var hop = khungNut(pg);
+    if (!hop) return;
+    hop.innerHTML = "";
+    an.forEach(function(tb){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gbtn";
+      b.textContent = "+ Thêm mục " + (tb.getAttribute("data-name") || "");
+      b.addEventListener("click", function(){
+        tb.setAttribute("data-mo", "1");   /* mo tay: khong tu an lai, ke ca khi in */
+        tb.classList.remove("anmuc");
+        themDongTrong(tb);
+        capNhat(pg);
+        var o = tb.querySelector(".i-name");
+        if (o) o.focus();
+      });
+      hop.appendChild(b);
+    });
+  }
+  /* nhom mo tay ma con trong: cho san nut "- Bo muc" de dong lai, khoi in nham dong trong */
+  function nutBoMuc(tb, can){
+    var hop = tb.querySelector("tr.sec .secbtns");
+    if (!hop) return;
+    var cu = hop.querySelector(".js-bomuc");
+    if (!can){ if (cu) cu.remove(); return; }
+    if (cu) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sbtn del js-bomuc";
+    b.textContent = "− Bỏ mục";
+    b.addEventListener("click", function(){
+      tb.removeAttribute("data-mo");
+      if (b.parentNode) b.remove();
+      var pg2 = tb.closest(".pg");
+      Array.prototype.forEach.call(tb.querySelectorAll("tr.row"), function(tr, i){
+        if (i > 0) tr.remove();
+      });
+      capNhat(pg2);
+    });
+    hop.appendChild(b);
+  }
+
+  function capNhat(pg){
+    if (!pg) return;
+    var ds = nhomCua(pg);
+    if (ds.length < 2) return;
+    var coDl = ds.some(coHang);
+    var an = [];
+    ds.forEach(function(tb){
+      var cd = coHang(tb);
+      var giu = cd || tb.getAttribute("data-mo") === "1" || dangGo(tb);
+      if (coDl && !giu){ tb.classList.add("anmuc"); an.push(tb); }
+      else tb.classList.remove("anmuc");
+      nutBoMuc(tb, !cd && tb.getAttribute("data-mo") === "1");
+    });
+    veNut(pg, an);
+    if (typeof window.BG_recalc === "function") window.BG_recalc(pg);
+  }
+  function capNhatHet(){
+    Array.prototype.forEach.call(document.querySelectorAll(".pg"), capNhat);
+  }
+  window.BG_anMucTrong = capNhatHet;
+
+  var t = 0;
+  function hoan(){ clearTimeout(t); t = setTimeout(capNhatHet, 350); }
+  document.addEventListener("input", hoan, true);
+  document.addEventListener("change", hoan, true);
+  window.addEventListener("beforeprint", capNhatHet);
+  if (window.matchMedia){
+    var mq = window.matchMedia("print");
+    var fn = function(m){ if (m.matches) capNhatHet(); };
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
+  capNhatHet();
+})();
+</script>
 
 <style id="pl-fullprint-css">
 @media print{
