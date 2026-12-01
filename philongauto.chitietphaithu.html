@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHI TIẾT CÔNG NỢ PHẢI THU - PHI LONG</title>
+<style>
+  :root{ --xanh:#0070C0; --vang:#FFFF00; --vien:#000; }
+  *{box-sizing:border-box}
+  body{font-family:"Times New Roman",Times,serif;margin:0;padding:10px;background:#f1f3f5;color:#000;font-size:13px}
+  .giay{background:#fff;max-width:1180px;margin:0 auto;padding:14px 18px 22px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+  .thanh{max-width:1180px;margin:0 auto 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .thanh button{font-family:inherit;font-size:13px;padding:7px 14px;border:1px solid var(--xanh);background:var(--xanh);color:#fff;border-radius:4px;cursor:pointer}
+  .thanh button.phu{background:#fff;color:var(--xanh)}
+  .dau{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+  .dau img{height:52px}
+  .tieude{text-align:center;flex:1}
+  .tieude h1{font-size:19px;margin:0 0 2px;text-transform:uppercase;letter-spacing:.3px}
+  .tieude .ky{font-size:12.5px;font-style:italic}
+  .tt{display:flex;flex-wrap:wrap;gap:2px 28px;margin:8px 0 10px;font-size:13px}
+  .tt div{min-width:260px}
+  .tt b{font-weight:bold}
+  table{border-collapse:collapse;width:100%;table-layout:fixed}
+  th,td{border:1px solid var(--vien);padding:3px 5px;vertical-align:middle}
+  thead th{background:var(--xanh);color:#fff;text-align:center;font-weight:bold}
+  td.c{text-align:center}
+  td.r{text-align:right}
+  td.sodu{text-align:right;font-weight:bold}
+  tr.thu td{font-style:italic}
+  td.vang{background:var(--vang);font-weight:bold;font-style:italic}
+  tr.dauky td{font-weight:bold}
+  .canhbao{border:1px solid #d33;background:#fdecea;color:#a00;padding:7px 10px;margin:8px 0;font-size:12.5px}
+  .ok{border:1px solid #1b7f3b;background:#eaf7ef;color:#14612c}
+  .chan{margin-top:16px;display:flex;justify-content:space-around;text-align:center;font-size:13px}
+  .chan div{width:30%}
+  .chan .ten{font-weight:bold;height:58px}
+  .nho{font-size:11.5px;color:#555;margin-top:10px;text-align:right}
+  @media print{
+    body{background:#fff;padding:0;font-size:12px}
+    .thanh{display:none}
+    .giay{box-shadow:none;max-width:none;padding:0}
+    @page{size:A4 landscape;margin:10mm}
+    thead{display:table-header-group}
+    tr{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="thanh">
+  <button onclick="window.print()">🖨️ In phiếu</button>
+  <button class="phu" onclick="xuatExcel()">⬇️ Xuất Excel</button>
+  <button class="phu" onclick="location.reload()">↻ Tải lại</button>
+  <span id="trangthai" style="font-size:12.5px;color:#555"></span>
+</div>
+
+<div class="giay" id="giay">
+  <div class="dau">
+    <img id="logo" src="plg_logo.png" alt="" onerror="this.style.display='none'">
+    <div class="tieude">
+      <h1>Chi tiết công nợ phải thu</h1>
+      <div class="ky" id="ky"></div>
+    </div>
+    <div style="width:52px"></div>
+  </div>
+
+  <div class="tt" id="ttkh"></div>
+  <div id="bangcanhbao"></div>
+
+  <table id="bang">
+    <colgroup>
+      <col style="width:38px"><col style="width:86px"><col style="width:104px"><col>
+      <col style="width:42px"><col style="width:92px"><col style="width:106px"><col style="width:100px"><col style="width:112px">
+    </colgroup>
+    <thead>
+      <tr>
+        <th rowspan="2">STT</th>
+        <th>Chứng từ</th>
+        <th rowspan="2">Số Xe /<br>Khách Hàng</th>
+        <th rowspan="2">Diễn giải / Sản Phẩm</th>
+        <th rowspan="2">SL</th>
+        <th rowspan="2">Đơn Giá</th>
+        <th colspan="2">Số tiền phát sinh</th>
+        <th>Còn Lại</th>
+      </tr>
+      <tr>
+        <th>Ngày tháng</th>
+        <th>Thành Tiền</th>
+        <th>Đã thu (Có)</th>
+        <th>Số dư</th>
+      </tr>
+    </thead>
+    <tbody id="than"></tbody>
+  </table>
+
+  <div class="chan">
+    <div><div>Người lập biểu</div><div class="ten"></div></div>
+    <div><div>Kế toán</div><div class="ten"></div></div>
+    <div><div>Khách hàng xác nhận</div><div class="ten"></div></div>
+  </div>
+  <div class="nho" id="motcuoi"></div>
+</div>
+
+<script>
+var API = '__API_URL__';
+var PAGE_VER = 'v1';
+
+function qs(k){ try{ return new URLSearchParams(location.search).get(k)||''; }catch(e){ return ''; } }
+function n0(v){ v = Math.round(Number(v)||0); var am = v<0; v=Math.abs(v);
+  var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  return (am?'-':'')+s; }
+function moneyCell(v){ return v? n0(v) : '0'; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function dmy(iso){ if(!iso) return ''; var p=String(iso).split('-'); return p.length===3? (p[2]+'/'+p[1]+'/'+p[0]) : iso; }
+function thangCua(iso){ return String(iso||'').slice(0,7); }
+
+function ve(d){
+  document.getElementById('ky').textContent = 'Từ đầu đến ngày ' + dmy(d.den_ngay);
+  var k = d.kh || {};
+  document.getElementById('ttkh').innerHTML =
+    '<div><b>Khách hàng:</b> ' + esc(k.ten||'') + '</div>' +
+    '<div><b>Điện thoại:</b> ' + esc(k.sdt||'') + '</div>' +
+    (k.dia_chi? '<div><b>Địa chỉ:</b> ' + esc(k.dia_chi) + '</div>' : '') +
+    (k.chi_nhanh? '<div><b>Chi nhánh:</b> ' + esc(k.chi_nhanh) + '</div>' : '');
+
+  var tb = document.getElementById('than'); tb.innerHTML='';
+  var rows = d.rows || [];
+
+  // dong so du dau ky
+  var tr0 = document.createElement('tr'); tr0.className='dauky';
+  tr0.innerHTML = '<td colspan="8" style="text-align:right">Số dư đầu kỳ:</td>' +
+                  '<td class="sodu">' + n0(d.sodu_dau||0) + '</td>';
+  tb.appendChild(tr0);
+
+  // xac dinh dong cuoi cua moi thang -> to vang
+  var cuoiThang = {};
+  rows.forEach(function(r,i){ cuoiThang[thangCua(r.ngay)] = i; });
+
+  var stt=0;
+  rows.forEach(function(r,i){
+    stt++;
+    var tr = document.createElement('tr');
+    if (r.co) tr.className='thu';
+    var laCuoiThang = (cuoiThang[thangCua(r.ngay)] === i);
+    tr.innerHTML =
+      '<td class="c">'+stt+'</td>'+
+      '<td class="c">'+dmy(r.ngay)+'</td>'+
+      '<td class="c">'+esc(r.xe||'')+'</td>'+
+      '<td>'+esc(r.dien_giai||'')+'</td>'+
+      '<td class="c">'+(r.sl? n0(r.sl):'')+'</td>'+
+      '<td class="r">'+(r.don_gia? n0(r.don_gia):'')+'</td>'+
+      '<td class="r">'+moneyCell(r.no)+'</td>'+
+      '<td class="r">'+moneyCell(r.co)+'</td>'+
+      '<td class="'+(laCuoiThang?'vang':'sodu')+'">'+n0(r.du)+'</td>';
+    tb.appendChild(tr);
+  });
+
+  var t = d.tong||{};
+  var trT = document.createElement('tr');
+  trT.innerHTML = '<td colspan="6" style="text-align:right;font-weight:bold">CỘNG PHÁT SINH</td>'+
+                  '<td class="r" style="font-weight:bold">'+n0(t.no||0)+'</td>'+
+                  '<td class="r" style="font-weight:bold">'+n0(t.co||0)+'</td>'+
+                  '<td class="vang">'+n0(t.cuoi||0)+'</td>';
+  tb.appendChild(trT);
+
+  // doi chieu voi so tren app
+  var cb = document.getElementById('bangcanhbao');
+  var lech = Math.round((t.cuoi||0) - (k.phai_thu||0));
+  if (Math.abs(lech) < 1){
+    cb.innerHTML = '<div class="canhbao ok">✔ Số dư cuối kỳ <b>'+n0(t.cuoi||0)+'</b> khớp đúng cột "Còn nợ" của khách trên app.</div>';
+  } else {
+    cb.innerHTML = '<div class="canhbao">⚠ Số dư sổ chi tiết <b>'+n0(t.cuoi||0)+'</b> lệch <b>'+n0(lech)+
+      '</b> so với cột "Còn nợ" trên app (<b>'+n0(k.phai_thu||0)+'</b>). Cần kiểm tra lại dữ liệu phiếu thu / đơn hàng của khách này.</div>';
+  }
+  document.getElementById('motcuoi').textContent =
+    'Nguồn: dữ liệu app PhiLong Auto · Lập lúc ' + (d.luc||'') + ' · Bản ' + PAGE_VER;
+  document.getElementById('trangthai').textContent = rows.length + ' dòng';
+}
+
+function xuatExcel(){
+  var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>' +
+    document.getElementById('giay').innerHTML + '</body></html>';
+  var blob = new Blob(['﻿'+html], {type:'application/vnd.ms-excel'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'CHI_TIET_PHAI_THU_' + (qs('kh')||'KH').replace(/[^0-9A-Za-z]+/g,'_') + '.xls';
+  a.click();
+}
+
+(function(){
+  var kh = qs('kh');
+  if(!kh){ document.getElementById('bangcanhbao').innerHTML =
+    '<div class="canhbao">Thiếu tham số <b>?kh=</b> (thông tin khách hàng). Mở phiếu này từ nút IN CHI TIẾT PHẢI THU trong app.</div>';
+    return; }
+  document.getElementById('trangthai').textContent = 'Đang tải dữ liệu…';
+  var u = API + (API.indexOf('?')>=0?'&':'?') + 'kh=' + encodeURIComponent(kh);
+  var den = qs('den'); if(den) u += '&den=' + encodeURIComponent(den);
+  fetch(u).then(function(r){ return r.json(); }).then(function(d){
+    if(!d || d.ok===false){ throw new Error(d && d.loi ? d.loi : 'Không đọc được dữ liệu'); }
+    ve(d);
+  }).catch(function(e){
+    document.getElementById('trangthai').textContent = '';
+    document.getElementById('bangcanhbao').innerHTML =
+      '<div class="canhbao">Không tải được dữ liệu: ' + esc(e.message||e) + '</div>';
+  });
+})();
+</script>
+</body>
+</html>
