@@ -956,7 +956,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       if (cocL < 0) cocL = 0;
       if (dttL < 0) dttL = 0;
       (function(){
-        var gan = function(sel, val){ var e = pg.querySelector(sel); if (e) e.value = String(val || 0); };
+        var dau3 = function(n){ n = Math.round(n) || 0; return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+        var gan = function(sel, val){ var e = pg.querySelector(sel); if (e) e.value = dau3(val); };
         gan(".i-nocu", nocuL); gan(".i-coc", cocL); gan(".i-dtt", dttL);
       })();
 
