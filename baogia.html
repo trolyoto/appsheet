@@ -1140,6 +1140,31 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       doNhom(tbB, hh);
       doNhom(tbC, dv);
 
+      /* ===== Doc cong no tu link app (01/12/2026) =====
+         App gui nocu co the AM (khach da tra truoc). Ham toInt cua trang cat bo
+         dau tru, nen khong de so am vao o: nocu am -> chuyen sang dong "Da coc"
+         (so duong, cong thuc tru di), dung nhan da chot cho hoa don. */
+      function soLink(v){
+        var s = String(v == null ? "" : v).trim();
+        if (!s) return 0;
+        var am = /^\s*-/.test(s);
+        var p = s.replace(/[^\d.,]/g, "");
+        if (/[.,]\d{3}(?!\d)/.test(p)) p = p.replace(/[.,]/g, "");
+        else p = p.replace(/,/g, ".");
+        var n = parseFloat(p);
+        if (isNaN(n)) return 0;
+        n = Math.round(n);
+        return am ? -n : n;
+      }
+      var nocuL = soLink(q.get("nocu")), cocL = soLink(q.get("coc")), dttL = soLink(q.get("datt"));
+      if (nocuL < 0){ cocL += -nocuL; nocuL = 0; }
+      if (cocL < 0) cocL = 0;
+      if (dttL < 0) dttL = 0;
+      (function(){
+        var gan = function(sel, val){ var e = pg.querySelector(sel); if (e) e.value = String(val || 0); };
+        gan(".i-nocu", nocuL); gan(".i-coc", cocL); gan(".i-dtt", dttL);
+      })();
+
       var ai = pg.querySelector(".i-qty");
       if (ai) ai.dispatchEvent(new Event("input", { bubbles: true }));
 
